@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sokol Medical — Експертна медицина</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --navy: #031326;
+            --blue-hover: #2464c0;
+            --gold: #c99643;
+            --gold-light: #e0b466;
+            --white: #ffffff;
+            --text: #12213a;
+            --container: 1440px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: "Inter", sans-serif; background: var(--white); color: var(--text); }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        .container { width: min(100% - 60px, var(--container)); margin: auto; }
+
+        .header {
+            position: absolute; z-index: 20; top: 0; left: 50%; transform: translateX(-50%);
+            width: min(100% - 40px, 1440px); height: 82px; display: flex; align-items: center;
+            justify-content: space-between; padding: 0 28px; background: rgba(1, 16, 31, 0.96);
+            border-radius: 0 0 18px 18px;
+        }
+
+        .logo { display: flex; align-items: center; gap: 14px; }
+        .logo-symbol {
+            width: 54px; height: 54px; border: 1.5px solid var(--gold); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: var(--gold);
+            font-family: "Playfair Display", serif; font-size: 20px; font-weight: bold;
+        }
+        .logo-title { font-family: "Playfair Display", serif; color: white; font-size: 24px; letter-spacing: 6px; }
+        .logo-subtitle { margin-top: 4px; color: white; font-size: 10px; letter-spacing: 4px; }
+        .logo-tagline { margin-top: 3px; color: var(--gold); font-size: 9px; letter-spacing: 2px; }
+
+        .navigation { display: flex; align-items: center; gap: 34px; margin-left: auto; margin-right: 28px; }
+        .navigation a { color: white; font-size: 14px; font-weight: 500; transition: .25s; }
+        .navigation a:hover { color: var(--gold-light); }
+
+        .phone { color: white; font-size: 14px; white-space: nowrap; margin-right: 20px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 42px; padding: 0 22px; border-radius: 5px; font-size: 14px; font-weight: 600; cursor: pointer; transition: .25s; }
+        .btn-primary { background: #2459a9; color: white; border: none; }
+        .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+        .btn-outline { border: 1px solid white; color: white; background: transparent; }
+        .btn-outline:hover { background: white; color: var(--navy); }
+
+        .hero { min-height: 620px; position: relative; background: var(--navy); overflow: hidden; }
+        .hero-image {
+            position: absolute; top: 0; right: 0; width: 58%; height: 100%;
+            background-image: linear-gradient(90deg, var(--navy) 0%, rgba(3,19,38,.92) 8%, rgba(3,19,38,.25) 42%, rgba(3,19,38,0) 70%), url("images/clinic.jpg");
+            background-size: cover; background-position: center;
+        }
+        .hero-content { position: relative; z-index: 5; padding-top: 145px; width: 47%; color: white; }
+        .hero-title { font-family: "Playfair Display", serif; font-size: clamp(42px, 5vw, 76px); line-height: 1; margin-bottom: 26px; }
+        .hero-title span { color: var(--gold-light); }
+        .hero-description { max-width: 520px; font-size: 18px; line-height: 1.55; margin-bottom: 30px; color: #f2f4f7; }
+        .hero-buttons { display: flex; gap: 12px; margin-bottom: 52px; }
+
+        .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; position: relative; z-index: 5; padding-bottom: 28px; }
+        .trust-item { display: flex; gap: 13px; color: white; align-items: flex-start; }
+        .trust-icon { color: var(--gold); width: 28px; height: 28px; flex-shrink: 0; }
+        .trust-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+        .trust-text { color: #cdd5df; font-size: 11px; line-height: 1.45; }
+
+        .services { padding: 60px 0; background: white; }
+        .section-heading { text-align: center; margin-bottom: 35px; }
+        .section-title { font-family: "Playfair Display", serif; font-size: 31px; letter-spacing: 2px; color: var(--navy); }
+        .gold-line { width: 60px; height: 2px; background: var(--gold); margin: 12px auto 0; }
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .service-card { padding: 22px; border: 1px solid #e9ecf1; border-radius: 9px; background: white; box-shadow: 0 4px 18px rgba(15, 30, 50, .05); transition: .25s; }
+        .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(15, 30, 50, .09); }
+        .service-icon { color: #174ea5; width: 32px; height: 32px; margin-bottom: 16px; }
+        .service-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+        .service-text { color: #58657a; font-size: 12px; line-height: 1.55; margin-bottom: 12px; }
+        .service-link { color: #1550a4; font-size: 12px; font-weight: 600; }
+
+        .doctors { padding: 40px 0 70px; background: white; }
+        .doctors-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; }
+        .doctors-title { font-family: "Playfair Display", serif; font-size: 28px; }
+        .doctors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .doctor-card { display: flex; gap: 12px; padding: 12px; border: 1px solid #e7ebf0; border-radius: 9px; background: white; }
+        .doctor-photo { width: 100px; height: 130px; object-fit: cover; border-radius: 7px; background: #e9edf2; }
+        .doctor-name { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+        .doctor-degree { font-size: 11px; color: #27364c; margin-bottom: 4px; }
+        .doctor-speciality { font-size: 11px; color: #59677a; margin-bottom: 12px; }
+
+        footer { background: #020e1c; color: white; padding: 45px 0; }
+        .footer-inner { display: flex; justify-content: space-between; gap: 40px; }
+        .footer-brand { font-family: "Playfair Display", serif; font-size: 22px; letter-spacing: 4px; }
+        .footer-tagline { color: var(--gold); font-size: 10px; letter-spacing: 2px; margin-top: 8px; }
+        .footer-column h4 { margin-bottom: 15px; font-size: 16px; }
+        .footer-column p, .footer-column a { color: #aeb9c7; font-size: 13px; line-height: 1.8; display: block; }
+
+        .mobile-menu { display: none; color: white; font-size: 27px; cursor: pointer; }
+
+        @media (max-width: 850px) {
+            .navigation { display: none; position: absolute; top: 82px; left: 0; width: 100%; background: var(--navy); flex-direction: column; padding: 20px 0; gap: 15px; }
+            .navigation.active { display: flex; }
+            .phone, .header .btn { display: none; }
+            .mobile-menu { display: block; }
+            .hero-content { width: 100%; padding-top: 120px; }
+            .hero-image { width: 100%; opacity: 0.25; }
+            .trust, .services-grid, .doctors-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 520px) {
+            .trust, .services-grid, .doctors-grid { grid-template-columns: 1fr; }
+            .footer-inner { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo">
+        <div class="logo-symbol">SM</div>
+        <div class="logo-text">
+            <div class="logo-title">SOKOL</div>
+            <div class="logo-subtitle">MEDICAL</div>
+            <div class="logo-tagline">ЕКСПЕРТНА МЕДИЦИНА</div>
+        </div>
+    </a>
+
+    <nav class="navigation" id="navMenu">
+        <a href="#">Головна</a>
+        <a href="#services">Послуги</a>
+        <a href="#doctors">Лікарі</a>
+        <a href="#contacts">Контакти</a>
+    </nav>
+
+    <div class="phone">☎ +38 (099) 123 45 67</div>
+    <a href="#appointment" class="btn btn-primary">Записатися</a>
+    <div class="mobile-menu" id="menuBtn">☰</div>
+</header>
+
+<section class="hero">
+    <div class="hero-image"></div>
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Експертна<br><span>медицина</span></h1>
+            <p class="hero-description">Досвід провідних лікарів. Точна діагностика. Ефективне лікування.</p>
+            <div class="hero-buttons">
+                <a href="#appointment" class="btn btn-primary">Записатися на консультацію</a>
+                <a href="#doctors" class="btn btn-outline">Наші лікарі →</a>
+            </div>
+            <div class="trust">
+                <div class="trust-item">
+                    <i data-lucide="award" class="trust-icon"></i>
+                    <div><div class="trust-title">Досвідчені лікарі</div><div class="trust-text">Багаторічна клінічна практика</div></div>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="stethoscope" class="trust-icon"></i>
+                    <div><div class="trust-title">Доктори наук</div><div class="trust-text">Високий науковий ступінь</div></div>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="shield-check" class="trust-icon"></i>
+                    <div><div class="trust-title">Гарантія якості</div><div class="trust-text">Сучасні стандарти</div></div>
+                </div>
+                <div class="trust-item">
+                    <i data-lucide="heart-pulse" class="trust-icon"></i>
+                    <div><div class="trust-title">Турбота</div><div class="trust-text">Індивідуальний підхід</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <div class="container">
+        <div class="section-heading">
+            <h2 class="section-title">НАШІ ПОСЛУГИ</h2>
+            <div class="gold-line"></div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <i data-lucide="user-check" class="service-icon"></i>
+                <h3 class="service-title">Консультації лікарів</h3>
+                <p class="service-text">Прийом спеціалістів та складання плану лікування.</p>
+                <a href="#" class="service-link">Детальніше →</a>
+            </div>
+            <div class="service-card">
+                <i data-lucide="flask-conical" class="service-icon"></i>
+                <h3 class="service-title">Лабораторія</h3>
+                <p class="service-text">Повний спектр аналізів з точним результатом.</p>
+                <a href="#" class="service-link">Детальніше →</a>
+            </div>
+            <div class="service-card">
+                <i data-lucide="activity" class="service-icon"></i>
+                <h3 class="service-title">Діагностика</h3>
+                <p class="service-text">Обстеження на сучасному обладнанні.</p>
+                <a href="#" class="service-link">Детальніше →</a>
+            </div>
+            <div class="service-card">
+                <i data-lucide="shield" class="service-icon"></i>
+                <h3 class="service-title">Профілактика</h3>
+                <p class="service-text">Комплексні чек-апи для всієї родини.</p>
+                <a href="#" class="service-link">Детальніше →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="doctors" id="doctors">
+    <div class="container">
+        <div class="doctors-header">
+            <h2 class="doctors-title">НАШІ ЛІКАРІ</h2>
+        </div>
+        <div class="doctors-grid">
+            <article class="doctor-card">
+                <img src="images/doctor-1.jpg" alt="Лікар" class="doctor-photo">
+                <div>
+                    <h3 class="doctor-name">Геруш Ігор</h3>
+                    <div class="doctor-degree">д.м.н., професор</div>
+                    <div class="doctor-speciality">Інфекціоніст</div>
+                </div>
+            </article>
+            <article class="doctor-card">
+                <img src="images/doctor-2.jpg" alt="Лікар" class="doctor-photo">
+                <div>
+                    <h3 class="doctor-name">Петрук Олена</h3>
+                    <div class="doctor-degree">д.м.н., професор</div>
+                    <div class="doctor-speciality">Терапевт</div>
+                </div>
+            </article>
+            <article class="doctor-card">
+                <img src="images/doctor-3.jpg" alt="Лікар" class="doctor-photo">
+                <div>
+                    <h3 class="doctor-name">Сидорчук Роман</h3>
+                    <div class="doctor-degree">к.м.н.</div>
+                    <div class="doctor-speciality">Кардіолог</div>
+                </div>
+            </article>
+            <article class="doctor-card">
+                <img src="images/doctor-4.jpg" alt="Лікар" class="doctor-photo">
+                <div>
+                    <h3 class="doctor-name">Ковальчук Марія</h3>
+                    <div class="doctor-degree">к.м.н.</div>
+                    <div class="doctor-speciality">Гастроентеролог</div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<footer id="contacts">
+    <div class="container">
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">SOKOL MEDICAL</div>
+                <div class="footer-tagline">ЕКСПЕРТНА МЕДИЦИНА</div>
+            </div>
+            <div class="footer-column">
+                <h4>Контакти</h4>
+                <p>+38 (099) 123 45 67</p>
+                <p>м. Чернівці</p>
+            </div>
+            <div class="footer-column">
+                <h4>Навігація</h4>
+                <a href="#services">Послуги</a>
+                <a href="#doctors">Лікарі</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    lucide.createIcons();
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    menuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+</script>
+
+</body>
+</html>
